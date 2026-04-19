@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passport Citizen Registration Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f4f4f4;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Left Section */
+.form-section {
+    flex: 1;
+    background: white;
+    padding: 40px;
+    overflow-y: auto;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+}
+
+.emblem { width: 45px; margin-right: 15px; }
+.header-text h1 { font-size: 20px; color: #333; }
+.header-text p { font-size: 12px; color: #666; }
+
+main h2 { font-size: 18px; color: #444; margin-bottom: 15px; }
+.instruction { font-size: 13px; font-weight: bold; margin-bottom: 10px; }
+
+.radio-group { margin-bottom: 20px; font-size: 14px; }
+.radio-group label { margin-right: 20px; cursor: pointer; }
+
+.input-group { margin-bottom: 15px; }
+.input-group label { display: block; font-size: 13px; color: #555; margin-bottom: 5px; }
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    background: #f9f9f9;
+}
+
+.label-row { display: flex; justify-content: space-between; }
+.availability { font-size: 12px; color: #0056b3; text-decoration: none; }
+
+.password-wrapper { position: relative; }
+.toggle-eye {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    opacity: 0.6;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-clear { flex: 1; padding: 12px; border: 1px solid #ccc; background: white; cursor: pointer; }
+.btn-signup { flex: 1; padding: 12px; border: none; background: #2a94c5; color: white; cursor: pointer; font-weight: bold; }
+
+.footer-link { margin-top: 15px; font-size: 13px; }
+
+/* Right Section */
+.brand-section {
+    flex: 1;
+    background: linear-gradient(rgba(248, 232, 232, 0.6), rgba(0,0,0,0.6)), url('https://via.placeholder.com/800x600'); 
+    background-color: #3e0b0b; /* Dark maroon background from image */
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    padding: 60px;
+    text-align: left;
+}
+/* FOOTER */
+.footer {
+    background: linear-gradient(90deg, #0a1a2f, #1a0000);
+    color: #fff;
+    padding: 40px 20px 20px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 30px;
+}
+
+.footer-col h3 {
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    font-size: 13px;
+    margin-bottom: 8px;
+    opacity: 0.8;
+    cursor: pointer;
+}
+
+.footer-col ul li:hover {
+    opacity: 1;
+}
+
+.footer-col h4 {
+    margin-top: 5px;
+    font-size: 16px;
+}
+
+.social img {
+    margin-right: 10px;
+    margin-top: 10px;
+    cursor: pointer;
+    filter: brightness(0) invert(1);
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 12px;
+    opacity: 0.7;
+}
+.service-item {
+    padding: 20px;
+    transition: 0.3s;
+    cursor: pointer;
+    border-radius: 10px;
+}
+
+/* ICON */
+.service-item img {
+    width: 40px;
+    margin-bottom: 15px;
+    filter: grayscale(100%);
+    transition: 0.3s;
+}
+
+/* TEXT */
+.service-item p {
+    font-size: 14px;
+    color: #333;
+    transition: 0.3s;
+}
+
+/* LINE */
+.line {
+    width: 60%;
+    height: 2px;
+    background: #333;
+    margin: 15px auto 0;
+    opacity: 0.3;
+    transition: 0.3s;
+}
+
+/* 🔥 FULL HOVER EFFECT */
+.service-item:hover {
+    background:#0d6efd;
+    transform: translateY(-6px);
+}
+
+/* ICON → WHITE */
+.service-item:hover img {
+    filter: brightness(0) invert(1);
+}
+
+/* TEXT → WHITE */
+.service-item:hover p {
+    color: white;
+}
+
+/* LINE → WHITE */
+.service-item:hover .line {
+    background: white;
+    opacity: 1;
+}
+
+.brand-content h3 { font-size: 16px; letter-spacing: 1px; margin-bottom: 10px; opacity: 0.9; }
+.brand-content h1 { font-size: 28px; line-height: 1.4; margin-bottom: 30px; font-weight: 400; }
+.passport-img { width: 200px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border-radius: 5px; }
+
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-section">
+            <header>
+                <img src="https://pspcdn.passportindia.gov.in/cdn/emblem_new.webp" alt="Emblem" class="emblem">
+                <div class="header-text">
+                    <h1>Passport Citizen</h1>
+                    <p>Ministry of External Affairs, Government of India</p>
+                </div>
+            </header>
+
+            <main>
+                <h2>User Registration</h2>
+                <p class="instruction">Register to apply at*</p>
+                
+                <div class="radio-group">
+                    <label><input type="radio" name="apply_at"> CPV Delhi</label>
+                    <label><input type="radio" name="apply_at" checked> Passport Office</label>
+                </div>
+
+                <form>
+                    <div class="input-group">
+                        <label>Full Name * (Initials and honorifics are not allowed)</label>
+                        <input type="text" name="fullname">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Email ID *</label>
+                        <input type="email" name="email">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Do you want your Login Id to be same as E-mail Id? *</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="same_id"> Yes</label>
+                            <label><input type="radio" name="same_id"> No</label>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="label-row">
+                            <label>Login ID *</label>
+                            <a href="#" class="availability">Check Availability</a>
+                        </div>
+                        <input type="text" name="loginid">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Password *</label>
+                        <div class="password-wrapper">
+                            <input type="password" name="password">
+                            <span class="toggle-eye">👁️</span>
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="reset" class="btn-clear">Clear</button>
+                        <button type="submit" class="btn-signup">Sign Up</button>
+                    </div>
+                </form>
+                <p class="footer-link">Already have an Account? <a href="#">Sign In</a></p>
+            </main>
+        </div>
+
+        <div class="brand-section">
+            <div class="brand-content">
+                <h3>WELCOME TO PASSPORT SEVA</h3>
+                <h1>Delivering passport services to citizens in a timely, accessible, reliable manner</h1>
+                <img src="https://media.assettype.com/thequint/2018-07/f89b48c4-1a4a-4f22-8fa0-110cc8f18b05/6571b086_888e_4c19_bf35_d664becbe5de.jpg?auto=format,compress&fmt=webp&format=webp&w=1200&h=900&dpr=1.0" alt="Indian Passport" class="passport-img">
+            </div>
+        </div>
+</div>
+        <!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <!-- Column 1 -->
+        <div class="footer-col">
+            <h3>External Links</h3>
+            <ul>
+                <li>Ministry of External Affairs</li>
+                <li>National Portal of India</li>
+                <li>eVisa / Visa On Arrival</li>
+                <li>Bureau of Immigration</li>
+                <li>Foreigners Division, MHA</li>
+                <li>National Voters' Services Portal</li>
+                <li>Consular Services</li>
+                <li>MEA Performance</li>
+            </ul>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="footer-col">
+            <h3></h3>
+            <ul>
+                <li>Visa Services</li>
+                <li>eMigrate</li>
+                <li>MADAD</li>
+                <li>India Code Portal</li>
+                <li>Attestation / Apostille</li>
+                <li>NCW Women Help Line</li>
+            </ul>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="footer-col">
+            <h3>Legal Information</h3>
+            <ul>
+                <li>Terms & Conditions</li>
+                <li>Privacy Policy</li>
+                <li>Copyright Policy</li>
+                <li>Hyperlinking Policy</li>
+            </ul>
+        </div>
+
+        <!-- Column 4 -->
+        <div class="footer-col">
+            <h3>Help</h3>
+            <ul>
+                <li>FAQs</li>
+                <li>Feedback / Grievance</li>
+            </ul>
+        </div>
+
+        <!-- Column 5 -->
+        <div class="footer-col">
+            <h3>Connect with Us</h3>
+            <p>National Call Center</p>
+            <h4>1800-258-1800</h4>
+
+            <div class="social">
+                <img src="https://img.icons8.com/ios-filled/25/facebook.png"/>
+                <img src="https://img.icons8.com/ios-filled/25/twitterx.png"/>
+                <img src="https://img.icons8.com/ios-filled/25/instagram.png"/>
+                <img src="https://img.icons8.com/ios-filled/25/youtube-play.png"/>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bottom line -->
+    <div class="footer-bottom">
+        <p>
+            ©Content Owned By Ministry Of External Affairs, Government Of India |
+            Site Maintained By Tata Consultancy Services Ltd.
+        </p>
+        <p>Visitors: 32621521 | Last updated on: 23/03/2026</p>
+    </div>
+
+</footer>
+</body>
+</html>

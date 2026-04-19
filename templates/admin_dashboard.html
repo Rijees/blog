@@ -1,0 +1,45 @@
+<h2>Admin Dashboard</h2>
+
+<a href="/export">Download Excel</a>
+<a href="/logout">Logout</a>
+
+<table border="1">
+
+<tr>
+<th>App ID</th>
+<th>Name</th>
+<th>Phone</th>
+<th>Photo</th>
+<th>Aadhaar</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+{% for r in data %}
+
+<tr>
+
+<td>{{r[1]}}</td>
+<td>{{r[2]}}</td>
+<td>{{r[4]}}</td>
+
+<td>
+<a href="/uploads/photos/{{r[6]}}" target="_blank">View Photo</a>
+</td>
+
+<td>
+<a href="/uploads/aadhaar/{{r[7]}}" target="_blank">View Aadhaar</a>
+</td>
+
+<td>{{r[8]}}</td>
+
+<td>
+<a href="/update/{{r[1]}}/Approved">Approve</a>
+<a href="/update/{{r[1]}}/Rejected">Reject</a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
